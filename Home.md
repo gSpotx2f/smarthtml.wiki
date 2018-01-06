@@ -29,12 +29,12 @@ S.M.A.R.T.Html - unix shell скрипт, предназначенный для 
 ## Установка и настройка
 
 
-### Установка и настройка скрипта для прошивок от энтузиастов ([http://wl500g.info](http://wl500g.info)) и Padavan'а ([https://bitbucket.org/padavan/](https://bitbucket.org/padavan/)).
+### Установка и настройка скрипта для прошивок от Padavan'а ([https://bitbucket.org/padavan/](https://bitbucket.org/padavan/)) и энтузиастов ([http://wl500g.info](http://wl500g.info)).
 
 
 **1. Установка скрипта.**
 
-Скрипт необходимо скачать в `/opt/usr/bin/` и разрешить выполнение:
+Скрипт необходимо скачать в `/opt/usr/bin` и разрешить выполнение:
 
     mkdir -p /opt/usr/bin
     wget --no-check-certificate -O /opt/usr/bin/smarthtml.sh https://raw.githubusercontent.com/gSpotx2f/smarthtml/master/opt/usr/bin/smarthtml.sh
@@ -48,17 +48,16 @@ S.M.A.R.T.Html - unix shell скрипт, предназначенный для 
 
 `10 */3 * * * /opt/usr/bin/smarthtml.sh`
 
-При первом запуске скрипт сам создаст каталог `/opt/var/smarthtml/` и необходимые файлы для работы. Html-страница будет расположена в стандартном каталоге веб-содержимого: `/opt/share/www/smart.html`. Для доступа к странице по http, естественно, необходимо наличие настроенного веб-сервера (к примеру, lighttpd из Entware или busybox_httpd).
+При первом запуске скрипт сам создаст каталог `/opt/var/smarthtml/` и необходимые файлы для работы. По умолчанию скрипт настроен для работы со встроенным веб-сервером в прошивке Padavan'а, поэтому html-страница будет находиться в каталоге `/opt/share/www/custom` (доступ по URL: [http://my.router/custom/smart.html](http://my.router/custom/smart.html)). При использовании встроенного веб-сервера CGI-модуль работать не будет, ибо веб-сервер не выполняет активное содержимое в директории `/opt/share/www/custom`.
 
 
-**2. Настройка для прошивки Padavan'а с использованием встроенного веб-сервера (/opt/share/www/custom).**
+**2. Настройка для прошивки от энтузиастов ([http://wl500g.info](http://wl500g.info)) и др.**
 
-В smarthtml.sh нужно изменить две переменные:
+В smarthtml.sh нужно изменить переменную:
 
-    USE_CGI_MODULE=0
-    HTML_DIR="/opt/share/www/custom"
+`HTML_DIR="/opt/share/www"`
 
-Html-страница будет расположена в `/opt/share/www/custom/smart.html`, а CGI-модуль отключится, потому как при использовании встроенного веб-сервера CGI-модуль работать не будет, ибо веб-сервер не выполняет активное содержимое в директории `/opt/share/www/custom`.
+Html-страница будет расположена в стандартном каталоге веб-содержимого: `/opt/share/www/smart.html`. Для доступа к странице по http, естественно, необходимо наличие настроенного веб-сервера (к примеру, lighttpd из Entware или busybox_httpd).
 
 
 **3. Настройки email оповещений (опционально).**
@@ -105,7 +104,11 @@ CGI-скрипт необходимо скачать в `/opt/share/www/cgi-bin/
 `".cgi" => "/bin/sh",`
 
 Это заставит сервер выполнять `.cgi` файлы программой `/bin/sh`...
-Сам smarthtml.cgi нужно поместить в `/opt/share/www/cgi-bin/` и разрешить на выполнение `chmod +x /opt/share/www/cgi-bin/smarthtml.cgi`. В основном скрипте smarthtml.sh установить переменную `USE_CGI_MODULE=1`.
+
+В основном скрипте smarthtml.sh нужно установить переменные:
+
+    USE_CGI_MODULE=1
+    HTML_DIR="/opt/share/www"
 
 Есть один нюанс с правами доступа... Доступ к дисковым устройствам (/dev/sda и пр.) имеет лишь пользователь root (admin), в случае если ваш веб-сервер запускается с правами суперюзера (что в принципе нехорошо, но для embedded-систем является обычным делом), то нет никаких проблем. Если же сервер, скажем, публичный и запускается с правами специально созданного непривелегированного юзера, то можно использовать утилиту sudo из Entware для работы CGI-сценария. В smarthtml.cgi нужно выставить `USE_SUDO=1`. Затем установить и настроить sudo:
 
