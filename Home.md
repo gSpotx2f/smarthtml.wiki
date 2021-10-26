@@ -57,7 +57,32 @@ Email-оповещения включаются опцией `USE_MAIL=1` в к�
 
 Установка скрипта для sendmail, в целом, аналогична (+ необходим openssl). Включение в конфиге: `MAILER_SCRIPT="/opt/usr/bin/smarthtml_mailer_sendmail"`.
 
-Можно написать собственный скрипт для оповещений (например, для телеграмм-бота и пр.). При запуске, первым аргументом mailer-скрипту передаётся путь к файлу с сообщением (при стандартных настройках: `/opt/var/smarthtml/message`). Второй, опциональный, аргумент: `debug`, передаётся при отправке тестового сообщения (при его наличии добавляется аргумент `-v` в команду запуска msmtp или sendmail) и может применяться как ключ для вывода в консоль отладочной информации и пр.
+**Установка и настройка скрипта для телеграм-бота:**
+
+Mailer-скрипт для телеграм на основе скрипта из [Padavan's wiki](https://bitbucket.org/padavan/rt-n56u/wiki/RU/%D0%9E%D1%82%D0%BF%D1%80%D0%B0%D0%B2%D0%BA%D0%B0%20%D1%81%D0%BE%D0%BE%D0%B1%D1%89%D0%B5%D0%BD%D0%B8%D0%B9%20%D0%B2%20Telegram).
+
+1. Установить curl:
+
+        opkg install curl
+
+2. Скачать скрипт в `/opt/usr/bin`:
+
+        wget --no-check-certificate -O /opt/usr/bin/smarthtml_mailer_tg https://raw.githubusercontent.com/gSpotx2f/smarthtml/master/usr/bin/smarthtml_mailer_tg
+        chmod +x /opt/usr/bin/smarthtml_mailer_tg
+
+3. В конфигурационном файле `/opt/etc/smarthtml.conf` задать путь к mailer-скрипту и включить оповещения:
+
+        MAILER_SCRIPT="/opt/usr/bin/smarthtml_mailer_tg"
+        USE_MAIL=1
+
+4. Выполнить шаги из [инструкции](https://bitbucket.org/padavan/rt-n56u/wiki/RU/%D0%9E%D1%82%D0%BF%D1%80%D0%B0%D0%B2%D0%BA%D0%B0%20%D1%81%D0%BE%D0%BE%D0%B1%D1%89%D0%B5%D0%BD%D0%B8%D0%B9%20%D0%B2%20Telegram) для создания бота и заполнения переменных `API_TOKEN` и `CHAT_ID` в скрипте `/opt/usr/bin/smarthtml_mailer_tg`.
+
+5. Проверить корректность работы оповещений можно отправив тестовое сообщение:
+
+        /opt/usr/bin/smarthtml mailtest
+
+
+Можно написать собственный скрипт для оповещений. При запуске, первым аргументом mailer-скрипту передаётся путь к файлу с сообщением (при стандартных настройках: `/opt/var/smarthtml/email`). Второй, опциональный, аргумент: `debug`, передаётся при отправке тестового сообщения (при его наличии добавляется аргумент `-v` в команду запуска msmtp или sendmail) и может применяться как ключ для вывода в консоль отладочной информации и пр.
 
 
 ## [Установка CGI модуля (опционально)](https://github.com/gSpotx2f/smarthtml/wiki/%D0%A3%D1%81%D1%82%D0%B0%D0%BD%D0%BE%D0%B2%D0%BA%D0%B0-CGI-%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D1%8F)
